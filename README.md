@@ -11,6 +11,26 @@ A RESTful URL shortening application built using Node.js, Express.js, and MongoD
 * Protected routes for authenticated users
 * Modular code structure using routes, controllers, models, and middleware
 
+## Planned AI Integration
+
+This project is planned to evolve into an **AI-Powered URL Risk Analysis System** to help users identify potentially suspicious URLs before visiting them.
+
+Planned capabilities:
+
+* **URL Risk Classification:** Analyze URL characteristics to predict potential phishing or security risks.
+* **Risk Indicators:** Highlight suspicious URL patterns and explain why they may require attention.
+* **Risk Reports:** Present risk categories and model confidence where appropriate.
+* **Safer Redirect Experience:** Warn users about potentially risky links before redirecting them.
+
+### Planned Technologies
+
+* Python and scikit-learn for machine learning
+* Node.js and Express.js for backend integration
+* MongoDB for storing URL analysis results
+* Optional LLM integration for understandable risk explanations
+
+*Note: These AI capabilities are planned enhancements and are not implemented yet.*
+
 ## Tech Stack
 
 * Node.js
