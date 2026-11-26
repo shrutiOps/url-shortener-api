@@ -1,33 +1,49 @@
-const express = require('express')
-const { deleteOne,updateOne , getOne } = require('../utils/handlerFactory');
-const Url = require('../models/url');
 
+const express = require('express');
+const { deleteOne, updateOne, getOne } = require('../utils/handlerFactory');
+const Url = require('../models/url');
 const { protect, restrictTo } = require('../middleware/authMiddleware');
+
 const {
     createShortUrl,
     redirectUrl,
-    updateUrl
-} = require('../controllers/urlController')
+    updateUrl,
+    deleteUrl
+} = require('../controllers/urlController');
 
-const router = express.Router()
+const router = express.Router();
 
-router.post('/shorten', protect , createShortUrl)
+// Protected dashboard
+router.get('/dashboard', protect, async (req, res, next) => {
+    try {
+        const urls = await Url.find({ user: req.user._id }).sort({ _id: -1 });
 
-router.get('/details/:shortCode', protect, getOne(Url))
+        res.render('dashboard', {
+    title: 'My Dashboard',
+    urls,
+    shortUrl: req.query.shortUrl || null,
+    user: req.user
+});
+    } catch (err) {
+        next(err);
+    }
+});
 
-router.post('/shorten', protect , createShortUrl)
+// Create short URL
+router.post('/shorten', protect, createShortUrl);
 
-router.get('/:shortCode', redirectUrl)
+// Get URL details
+router.get('/details/:shortCode', protect, getOne(Url));
 
-router.get('/details/:shortCode', protect, getOne(Url))
+// Update URL
+router.put('/:shortCode', protect, updateOne(Url));
+router.post('/edit/:shortCode', protect, updateUrl);
+// API delete route
+router.delete('/:shortCode', protect, deleteOne(Url));
 
-router.put('/:shortCode', protect, updateOne(Url))
+// Browser delete route
+router.post('/delete/:shortCode', protect, deleteUrl);
 
-router.delete(
-    '/:shortCode',
-    protect,
-    restrictTo('admin'),
-    deleteOne(Url)
-);
-
-module.exports = router
+// Redirect short URL (keep last)
+router.get('/:shortCode', redirectUrl);
+module.exports = router;

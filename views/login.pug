@@ -1,19 +1,21 @@
+
 extends base
 
 block content
-    h1 Login
+    .auth-container
+        .auth-card
+            h1 Welcome Back
+            p.subtitle Login to manage your shortened URLs
 
-    form(action="/api/auth/login" method="POST")
-        label(for="email") Email
-        input#email(type="email" name="email" required)
+            form(action="/api/auth/login" method="POST")
+                label(for="email") Email Address
+                input#email(type="email" name="email" placeholder="Enter your email" required)
 
-        br
-        br
+                label(for="password") Password
+                input#password(type="password" name="password" placeholder="Enter your password" required)
 
-        label(for="password") Password
-        input#password(type="password" name="password" required)
+                button(type="submit") Login
 
-        br
-        br
-
-        button(type="submit") Login
+            p.auth-footer
+                | Don't have an account?
+                a(href="/signup") Sign up

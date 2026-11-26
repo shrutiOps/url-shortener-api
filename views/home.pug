@@ -1,5 +1,11 @@
+
 extends base
 
 block content
-    h1= title
-    p= message
+    .hero
+        h1= title
+        p.hero-description= message
+
+        .hero-actions
+            a.primary-link(href="/signup") Get Started
+            a.secondary-link(href="/login") Login

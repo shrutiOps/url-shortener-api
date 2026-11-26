@@ -1,0 +1,28 @@
+
+extends base
+
+block content
+    .auth-container
+        .auth-card
+            h1 Create Account
+            p.subtitle Create your account to start shortening URLs
+
+            form(action="/api/auth/signup" method="POST")
+                label(for="name") Full Name
+                input#name(type="text" name="name" placeholder="Enter your name" required)
+
+                label(for="email") Email Address
+                input#email(type="email" name="email" placeholder="Enter your email" required)
+
+                label(for="password") Password
+                
+                input#password(type="password" name="password" placeholder="Create a password" required)
+
+                label(for="passwordConfirm") Confirm Password
+                input#passwordConfirm(type="password" name="passwordConfirm" placeholder="Confirm your password" required)
+
+                button(type="submit") Create Account
+
+            p.auth-footer
+                | Already have an account?
+                a(href="/login") Login

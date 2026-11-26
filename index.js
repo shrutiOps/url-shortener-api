@@ -12,6 +12,7 @@ const sanitize = require('express-mongo-sanitize');
 const xss = require('xss-clean');
 const hpp = require('hpp');
 const app = express()
+const { loadUser } = require('./middleware/authMiddleware');
 
 app.set('view engine', 'pug');
 app.set('views', path.join(__dirname, 'views'));
@@ -47,17 +48,19 @@ app.use(limiter);
 app.use(helmet());
 app.use(hpp());
 
-app.get('/home', (req, res) => {
+app.get('/home', loadUser, (req, res) => {
     res.render('home', {
         title: 'My URL Shortener',
         message: 'Welcome to my URL Shortener!'
     });
 });
 
-app.get('/login', (req, res) => {
-    res.render('login', {
-        title: 'Login'
-    });
+app.get('/login', loadUser, (req, res) => {
+    res.render('login', { title: 'Login' });
+});
+
+app.get('/signup', loadUser, (req, res) => {
+    res.render('signup', { title: 'Create Account' });
 });
 
 app.use('/', urlRoutes)

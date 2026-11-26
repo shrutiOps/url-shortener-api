@@ -1,4 +1,10 @@
 nav
     a(href="/home") Home
-    |  
-    a(href="/login") Login
+
+    if typeof user !== 'undefined' && user
+        a(href="/dashboard") Dashboard
+        form(action="/api/auth/logout" method="POST")
+            button(type="submit") Logout
+    else
+        a(href="/login") Login
+        a(href="/signup") Sign Up

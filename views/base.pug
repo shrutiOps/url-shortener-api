@@ -1,9 +1,227 @@
+
 doctype html
 html
   head
-    title= title
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title || 'URL Shortener'
+
+    style.
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        min-height: 100vh;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 8%;
+        background: #111c33;
+        border-bottom: 1px solid #263550;
+      }
+
+      nav a {
+        color: #cbd5e1;
+        text-decoration: none;
+        margin-right: 20px;
+      }
+
+      a {
+        color: #60a5fa;
+      }
+
+      main {
+        width: min(900px, 90%);
+        margin: 55px auto;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        margin-bottom: 25px;
+      }
+
+      h2 {
+        margin: 25px 0 15px;
+      }
+
+      input {
+        padding: 12px;
+        border: 1px solid #475569;
+        border-radius: 7px;
+        background: #1e293b;
+        color: white;
+        margin: 8px 0;
+        max-width: 100%;
+      }
+
+      button {
+        padding: 11px 18px;
+        border: 0;
+        border-radius: 7px;
+        background: #6366f1;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      button:hover {
+        background: #4f46e5;
+      }
+
+      li {
+        margin: 15px 0;
+        padding: 18px;
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 10px;
+      }
+
+      form {
+        margin: 12px 0;
+      }
+
+      /* Login and Signup */
+
+      .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 65vh;
+      }
+
+      .auth-card {
+        width: 100%;
+        max-width: 430px;
+        padding: 35px;
+        background: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 16px;
+      }
+
+      .auth-card h1 {
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        color: #94a3b8;
+        margin-bottom: 25px;
+      }
+
+      .auth-card label {
+        display: block;
+        margin-top: 18px;
+        font-size: 14px;
+      }
+
+      .auth-card input {
+        width: 100%;
+        padding: 13px;
+      }
+
+      .auth-card button {
+        width: 100%;
+        margin-top: 20px;
+      }
+
+      .auth-footer {
+        margin-top: 22px;
+        text-align: center;
+        color: #94a3b8;
+      }
+
+      .auth-footer a {
+        margin-left: 5px;
+      }
+
+      /* Homepage */
+
+      .hero {
+        text-align: center;
+        padding: 90px 20px;
+        background: linear-gradient(135deg, #1e293b, #172554);
+        border: 1px solid #334155;
+        border-radius: 20px;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      .hero-description {
+        color: #cbd5e1;
+        font-size: 1.15rem;
+        line-height: 1.7;
+        margin-bottom: 30px;
+      }
+
+      .hero-actions {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .hero-actions a {
+        display: inline-block;
+        padding: 13px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .primary-link {
+        background: #6366f1;
+        color: white;
+      }
+
+      .secondary-link {
+        border: 1px solid #64748b;
+        color: white;
+      }
+
+      /* Mobile layout */
+
+      @media (max-width: 600px) {
+        nav {
+          padding: 16px 5%;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        main {
+          margin: 35px auto;
+        }
+
+        h1 {
+          font-size: 1.7rem;
+        }
+
+        .auth-card {
+          padding: 24px;
+        }
+
+        .hero {
+          padding: 55px 15px;
+        }
+
+        .hero h1 {
+          font-size: 2rem;
+        }
+      }
 
   body
     include partials/navbar.pug
 
-    block content
+    main
+      block content
+

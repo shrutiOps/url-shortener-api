@@ -15,6 +15,10 @@ exports.signup = async (req, res) => {
 // Hide password before sending response
 newUser.password = undefined;
 
+if (req.is('application/x-www-form-urlencoded')) {
+    return res.redirect('/login');
+}
+
 res.status(201).json({
     status: 'success',
     data: {
@@ -23,11 +27,11 @@ res.status(201).json({
 });
 };
 
+
 exports.login = async (req, res, next) => {
     try {
         const { email, password } = req.body;
 
-        // 1. Check if email and password were provided
         if (!email || !password) {
             return res.status(400).json({
                 status: 'fail',
@@ -35,10 +39,8 @@ exports.login = async (req, res, next) => {
             });
         }
 
-        // 2. Find user by email
         const user = await User.findOne({ email }).select('+password');
 
-        // 3. Check user and password
         if (!user || !(await bcrypt.compare(password, user.password))) {
             return res.status(401).json({
                 status: 'fail',
@@ -47,12 +49,21 @@ exports.login = async (req, res, next) => {
         }
 
         const token = signToken(user._id);
+
         res.cookie('jwt', token, {
             httpOnly: true,
             secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            path: '/',
             maxAge: 90 * 24 * 60 * 60 * 1000
         });
-        // 4. Login successful
+
+        // Browser form: open the dashboard
+        if (req.is('application/x-www-form-urlencoded')) {
+            return res.redirect('/dashboard');
+        }
+
+        // Postman/API: return JSON
         res.status(200).json({
             status: 'success',
             token
@@ -144,4 +155,15 @@ exports.getMe = async (req, res, next) => {
     } catch (err) {
         next(err);
     }
+};
+
+exports.logout = (req, res) => {
+    res.clearCookie('jwt', {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        path: '/'
+    });
+
+    res.redirect('/login');
 };
